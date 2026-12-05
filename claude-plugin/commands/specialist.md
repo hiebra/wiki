@@ -1,7 +1,7 @@
 ---
 description: "Manage personal specialist SKILL.md methods, topic allowlists, candidate discovery, and bounded specialist reviews."
 argument-hint: "init|create <name> --description <text>|list [--wiki <topic>]|show <name>|validate [<name>]|refresh|enable|disable <name> --wiki <topic>|suggest [--wiki <topic|all>]|apply <name> <question> --wiki <topic>"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls:*), Bash(wc:*), Bash(date:*), Bash(python3:*), Bash(scripts/llm-wiki:*), Bash(${CLAUDE_PLUGIN_ROOT}/bin/llm-wiki:*), WebFetch, WebSearch, Agent
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls:*), Bash(wc:*), Bash(date:*), Bash(python3:*), Bash(scripts/llm-wiki:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/llm-wiki:*), Bash(llm-wiki:*), WebFetch, WebSearch, Agent
 ---
 
 ## Your task
@@ -14,7 +14,7 @@ Resolve HUB from `$HOME/.config/llm-wiki/config.json`, preferring `hub_path` and
 expanding only a leading `~`. Use the bundled deterministic helper:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/bin/llm-wiki" specialist <subcommand>
+"${CLAUDE_PLUGIN_ROOT}/scripts/llm-wiki" specialist <subcommand>
 ```
 
 Use `scripts/llm-wiki` in a source checkout. Never assume a global install.

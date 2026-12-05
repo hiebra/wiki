@@ -51,10 +51,10 @@ fi
 # The deterministic helper is shared by every runtime package. The public
 # script remains the source of truth; packaged copies make adapter management
 # available even when the plugin is installed without the full repository.
-mkdir -p "$ROOT/claude-plugin/bin" "$TARGET_PLUGIN/bin"
-cp "$LOCAL_HELPER" "$ROOT/claude-plugin/bin/llm-wiki"
+mkdir -p "$ROOT/claude-plugin/scripts" "$TARGET_PLUGIN/bin"
+cp "$LOCAL_HELPER" "$ROOT/claude-plugin/scripts/llm-wiki"
 cp "$LOCAL_HELPER" "$TARGET_PLUGIN/bin/llm-wiki"
-chmod 0755 "$ROOT/claude-plugin/bin/llm-wiki" "$TARGET_PLUGIN/bin/llm-wiki"
+chmod 0755 "$ROOT/claude-plugin/scripts/llm-wiki" "$TARGET_PLUGIN/bin/llm-wiki"
 
 mkdir -p "$TARGET_PLUGIN/skills"
 # The Codex marketplace caches plugin contents eagerly, so references/ must be

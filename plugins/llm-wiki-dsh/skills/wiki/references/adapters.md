@@ -67,12 +67,16 @@ repositories remain separately named, for example `bitcoin-wiki`.
 
 ## Locate the bundled CLI
 
-Use the bundled `bin/llm-wiki` from the installed plugin root. Claude exposes
-`$CLAUDE_PLUGIN_ROOT`; Codex supplies the installed skill path, whose plugin
-root is two directories above `skills/wiki/SKILL.md`; OpenCode uses its loaded
-plugin path. In a source checkout, use `scripts/llm-wiki`.
+Use the CLI bundled with the installed plugin. Claude Code ships it as
+`scripts/llm-wiki` under `$CLAUDE_PLUGIN_ROOT`, and the plugin's SessionStart
+hook also prepends that directory to `PATH` so `llm-wiki` resolves by name.
+Codex, OpenCode, and DeepSeek Harness ship it as `bin/llm-wiki`: Codex supplies
+the installed skill path, whose plugin root is two directories above
+`skills/wiki/SKILL.md`; OpenCode uses its loaded plugin path. In a source
+checkout, use `scripts/llm-wiki`.
 
-Do not assume a globally installed `llm-wiki` executable. In examples below,
+Outside that Claude Code `PATH` entry, do not assume a globally installed
+`llm-wiki` executable. In examples below,
 `LLM_WIKI` means the resolved bundled or source-checkout executable.
 
 ## Intent routing
