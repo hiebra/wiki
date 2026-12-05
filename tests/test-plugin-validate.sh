@@ -182,7 +182,7 @@ else
   log_fail "AGENTS.md missing" "missing file"
 fi
 
-CLAUDE_LOCAL_CLI="$PLUGIN_DIR/bin/llm-wiki"
+CLAUDE_LOCAL_CLI="$PLUGIN_DIR/scripts/llm-wiki"
 if [ -x "$CLAUDE_LOCAL_CLI" ] \
   && cmp -s "$CLAUDE_LOCAL_CLI" "$PROJECT_ROOT/scripts/llm-wiki"; then
   log_pass "Claude plugin bundles the current deterministic llm-wiki CLI"

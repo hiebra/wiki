@@ -1,7 +1,7 @@
 ---
 description: "Deep multi-agent research on a topic, question, or thesis. Launches parallel agents to search the web, ingests sources, and compiles them into active wiki articles. Thesis mode provides for/against evidence framing with a verdict."
 argument-hint: "<topic|question> [--plan] [--mode thesis \"<claim>\"] [--new-topic] [--sources <N>] [--deep] [--retardmax] [--min-time <duration>] [--specialist <name>] [--no-specialists] [--wiki <name>] [--local] [--project <slug>] [--include-archived]"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls:*), Bash(wc:*), Bash(date:*), Bash(mkdir:*), Bash(python3:*), Bash(scripts/llm-wiki:*), Bash(${CLAUDE_PLUGIN_ROOT}/bin/llm-wiki:*), WebFetch, WebSearch, Agent
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls:*), Bash(wc:*), Bash(date:*), Bash(mkdir:*), Bash(python3:*), Bash(scripts/llm-wiki:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/llm-wiki:*), Bash(llm-wiki:*), WebFetch, WebSearch, Agent
 ---
 
 ## Your task
@@ -66,7 +66,7 @@ record an empty specialist list and continue without reading `HUB/.skills/`.
 For a hub topic, read `HUB/.skills/_index.md` when present, then run:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/bin/llm-wiki" specialist list \
+"${CLAUDE_PLUGIN_ROOT}/scripts/llm-wiki" specialist list \
   --wiki <topic-slug> --json
 ```
 

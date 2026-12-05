@@ -30,10 +30,10 @@ if [ ! -f "$LOCAL_HELPER" ]; then
   exit 1
 fi
 
-mkdir -p "$ROOT/claude-plugin/bin" "$TARGET_PLUGIN/bin"
-cp "$LOCAL_HELPER" "$ROOT/claude-plugin/bin/llm-wiki"
+mkdir -p "$ROOT/claude-plugin/scripts" "$TARGET_PLUGIN/bin"
+cp "$LOCAL_HELPER" "$ROOT/claude-plugin/scripts/llm-wiki"
 cp "$LOCAL_HELPER" "$TARGET_PLUGIN/bin/llm-wiki"
-chmod 0755 "$ROOT/claude-plugin/bin/llm-wiki" "$TARGET_PLUGIN/bin/llm-wiki"
+chmod 0755 "$ROOT/claude-plugin/scripts/llm-wiki" "$TARGET_PLUGIN/bin/llm-wiki"
 
 mkdir -p "$TARGET_PLUGIN/skills"
 rm -rf "$TARGET_SKILL"

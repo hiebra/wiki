@@ -1,7 +1,7 @@
 ---
 description: "Route to, register, inspect, validate, and run explicitly trusted local private adapters without putting their code or bulk data in the wiki."
 argument-hint: "route --intent <effect> --resource <url>|add <path>|list|show <id>|doctor <id>|run <id> --request <json>|remove <id> --yes"
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls:*), Bash(date:*), Bash(python3:*), Bash(scripts/llm-wiki:*), Bash(${CLAUDE_PLUGIN_ROOT}/bin/llm-wiki:*)
+allowed-tools: Read, Write, Edit, Glob, Grep, Bash(ls:*), Bash(date:*), Bash(python3:*), Bash(scripts/llm-wiki:*), Bash(${CLAUDE_PLUGIN_ROOT}/scripts/llm-wiki:*), Bash(llm-wiki:*)
 ---
 
 ## Your task
@@ -19,7 +19,7 @@ Before treating an external URL as an ingestion source, normalize the requested
 effect to a lowercase intent token and run:
 
 ```bash
-${CLAUDE_PLUGIN_ROOT}/bin/llm-wiki adapter route \
+${CLAUDE_PLUGIN_ROOT}/scripts/llm-wiki adapter route \
   --intent <effect> --resource '<external-url>' --json
 ```
 
@@ -40,12 +40,14 @@ idempotency keys, private receipts, and read-back verification remain required.
 For Claude Code, use:
 
 ```bash
-"${CLAUDE_PLUGIN_ROOT}/bin/llm-wiki" adapter <subcommand>
+"${CLAUDE_PLUGIN_ROOT}/scripts/llm-wiki" adapter <subcommand>
 ```
 
-In a source checkout, use `scripts/llm-wiki`. Other runtimes should use the
-bundled `bin/llm-wiki` relative to the installed plugin root described in the
-adapter reference. Do not assume the command is globally installed.
+The plugin's SessionStart hook also puts `${CLAUDE_PLUGIN_ROOT}/scripts` on
+`PATH`, so `llm-wiki` resolves by name. In a source checkout, use
+`scripts/llm-wiki`. Other runtimes should use the bundled `bin/llm-wiki`
+relative to the installed plugin root described in the adapter reference.
+Outside Claude Code, do not assume the command is globally installed.
 
 ## Management operations
 

@@ -93,7 +93,8 @@ Requires `ANTHROPIC_API_KEY`. Costs ~$2-5 per run.
 - **Changed the fuzzy router**: add or update test cases in `promptfooconfig.yaml` covering the new routing behavior plus negative controls.
 - **Added a new reference file**: `test-plugin-validate.sh` has three `for ref in ...` loops (Claude-side existence plus Codex/OpenCode copied-reference validation) — add the new filename to all three.
 - **Changed `scripts/llm-wiki`**: run all runtime sync scripts so the bundled
-  `bin/llm-wiki` copies for Claude, Codex, OpenCode, and DeepSeek Harness match
+  copies (`claude-plugin/scripts/llm-wiki` for Claude, `bin/llm-wiki` for Codex,
+  OpenCode, and DeepSeek Harness) match
   the source helper.
 - **Changed `references/query-lite.md`**: run `scripts/sync-query-lite-profile.sh`, `scripts/sync-codex-plugin.sh`, and `scripts/sync-opencode-plugin.sh`, then run `tests/test-query-lite-sync.sh` and the two mirror sync tests.
 - **Changed directory structure** (new `raw/` or `wiki/` subdirectory): update `test-structure.sh` C1 directory list and C11 placement checks. Update the golden wiki fixture if needed.
@@ -120,6 +121,8 @@ claude-plugin/                  — source of truth, primary distribution target
   skills/wiki-manager/
     SKILL.md                    — skill manifest + fuzzy router
     references/*.md             — reference docs (hub-resolution, archive, linting, audit, etc.)
+  scripts/llm-wiki              — bundled deterministic helper (synced from scripts/llm-wiki)
+  hooks/hooks.json              — SessionStart hook that prepends scripts/ to PATH
   .claude-plugin/
     plugin.json                 — plugin manifest
 plugins/llm-wiki/               — generated Codex packaging mirror (do NOT hand-edit)
